@@ -45,6 +45,12 @@ Todo: turn this into a script in `admin-tools`
         $ pyenv local 3.12.6  # or some other non-current version
         $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git#egg=mathics3_hello
         $ pip show mathics3_hello
+	$ mathics
+	In[1]:= LoadModule["pymathics.hello"]
+	Out[1]= "pymathics.hello"
+
+	In[2]:= Hello["World"]
+
         $ pip uninstall mathics3_hello
         $ popd
 
