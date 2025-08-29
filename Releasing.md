@@ -37,13 +37,13 @@
     $ git push   # get CI testing going early
 
 
-# Check package from github
+# Check package from GitHub
 
 Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.12.6  # or some other non-current version
-	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-hello.git#egg=mathics3_module_hello
+        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git#egg=mathics3_module_hello
 	$ pip show mathics3_module_hello
 	$ pip uninstall mathics3_module_hello
 	$ popd
@@ -64,7 +64,7 @@ Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
 	$ pushd /tmp/gittest
-	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-hello.git@$__version__#egg=mathics3_module_hello
+        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git$__version__#egg=mathics3_module_hello
 	$ pip uninstall pymathics
 	$ popd
 
