@@ -60,7 +60,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Release on GitHub
 
-Goto https://github.com/Mathics3/Mathics-Module-hello/releases/new
+Goto https://github.com/Mathics3/Mathics3-Module-hello/releases/new
 
 Set version, copy in `CHANGES.rst` item, upload binaries.
 
