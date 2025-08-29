@@ -1,0 +1,88 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Get latest sources:](#get-latest-sources)
+- [Change version in version.py](#change-version-in-versionpy)
+- [Update ChangeLog:](#update-changelog)
+- [Update CHANGES.rst from ChangeLog. Then:](#update-changesrst-from-changelog-then)
+- [Check package from GitHub](#check-package-from-github)
+- [Make packages, check, and tag](#make-packages-check-and-tag)
+- [Release on Github](#release-on-github)
+- [Get on PyPI](#get-on-pypi)
+- [Push and Pull tags:](#push-and-pull-tags)
+- [Move dist files to uploaded](#move-dist-files-to-uploaded)
+
+<!-- markdown-toc end -->
+
+# Get latest sources:
+
+    git pull
+
+# Change version in version.py
+
+    $ emacs pymathics/hello/version.py
+    $ source pymathics/hello/version.py
+    $ echo $__version__
+    $ git commit -m"Get ready for release $__version__" .
+
+
+# Update ChangeLog:
+
+    $ make ChangeLog
+
+#  Update CHANGES.rst from ChangeLog. Then:
+
+    $ emacs CHANGES.rst
+    $ git commit --amend .
+    $ git push   # get CI testing going early
+
+
+# Check package from github
+
+Todo: turn this into a script in `admin-tools`
+
+	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
+	$ pyenv local 3.12.6  # or some other non-current version
+	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-Base.git#egg=pymathics
+	$ pip show pymathics
+	$ pip uninstall pymathics
+	$ popd
+
+# Make packages, check, and tag
+
+    $ twine check dist/mathics3-module_hello-$__version__*
+
+# Release on GitHub
+
+Goto https://github.com/Mathics3/Mathics-Module-hello/releases/new
+
+Set version, copy in `CHANGES.rst` item, upload binaries.
+
+Now check the *tagged* release. (Checking the untagged release was previously done).
+
+Todo: turn this into a script in `admin-tools`
+
+	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
+	$ pushd /tmp/gittest
+	$ pyenv local 3.13.5
+	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-hello.git@$__version__#egg=pymathics
+	$ pip uninstall pymathics
+	$ popd
+
+# Get on PyPI
+
+	$ twine upload --verbose dist/mathics3_module_hellow-${__version__}*
+
+Check on https://pypi.org/project/Mathics3-Module_hello/
+
+# Push and Pull tags:
+
+    $ git pull --tags
+
+# Move dist files to uploaded
+
+	$ mv -v dist/pymathics/hello-${__version__}* dist/uploaded
+
+# Bump version
+
+* Update `__version__` to `NEXT_VERSION.dev0`
