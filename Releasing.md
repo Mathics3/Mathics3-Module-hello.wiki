@@ -56,6 +56,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Make packages, check, and tag
 
+    $ make dist
     $ twine check dist/mathics3-module_hello-$__version__*
 
 # Release on GitHub
