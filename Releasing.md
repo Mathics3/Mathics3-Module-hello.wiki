@@ -43,9 +43,9 @@ Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.12.6  # or some other non-current version
-	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-Base.git#egg=pymathics
-	$ pip show pymathics
-	$ pip uninstall pymathics
+	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-hello.git#egg=mathics3_module_hello
+	$ pip show mathics3_module_hello
+	$ pip uninstall mathics3_module_hello
 	$ popd
 
 # Make packages, check, and tag
@@ -64,16 +64,15 @@ Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
 	$ pushd /tmp/gittest
-	$ pyenv local 3.13.5
-	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-hello.git@$__version__#egg=pymathics
+	$ pip install -e git+https://github.com/Mathics3/Mathics-Module-hello.git@$__version__#egg=mathics3_module_hello
 	$ pip uninstall pymathics
 	$ popd
 
 # Get on PyPI
 
-	$ twine upload --verbose dist/mathics3_module_hellow-${__version__}*
+	$ twine upload --verbose dist/mathics3_module_hello-${__version__}*
 
-Check on https://pypi.org/project/Mathics3-Module_hello/
+Check on https://pypi.org/project/Mathics3-Module-hello/
 
 # Push and Pull tags:
 
