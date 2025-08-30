@@ -18,6 +18,8 @@
 
     git pull
 
+# If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories
+
 # Change version in version.py
 
     $ emacs pymathics/hello/version.py
