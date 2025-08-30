@@ -7,10 +7,11 @@
 - [Update CHANGES.rst from ChangeLog. Then:](#update-changesrst-from-changelog-then)
 - [Check package from GitHub](#check-package-from-github)
 - [Make packages, check, and tag](#make-packages-check-and-tag)
-- [Release on Github](#release-on-github)
+- [Release on GitHub](#release-on-github)
 - [Get on PyPI](#get-on-pypi)
 - [Push and Pull tags:](#push-and-pull-tags)
 - [Move dist files to uploaded](#move-dist-files-to-uploaded)
+- [Bump version](#bump-version)
 
 <!-- markdown-toc end -->
 
