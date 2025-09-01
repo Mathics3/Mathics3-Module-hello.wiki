@@ -32,6 +32,21 @@ If we are tracking an API change, check `.github/workflows` to see if we can use
 # Update ChangeLog:
 
     $ make ChangeLog
+    $ codespell ChangeLog
+
+If ChangeLog has spelling typos, make the corrections and:
+
+    $ cp ChangeLog ChangeLog-spell-corrected
+    $ mv -v ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
+    $ codespell ChangeLog
+    $ make ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected
+
+If the diff looks like it captures the corrections:
+
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
 
 #  Update CHANGES.rst from ChangeLog. Then:
 
