@@ -48,14 +48,16 @@ If the diff looks like it captures the corrections:
     $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
 
 
-#  Update CHANGES.rst from ChangeLog. Then:
+#  Update `NEWS.md` from `ChangeLog`.
+
+Update `NEWS.md` from `ChangeLog`. Then:
 
     $ emacs CHANGES.rst
     $ git commit --amend .
     $ git push   # get CI testing going early
 
 
-# Check package from GitHub
+# Check package from GitHub.
 
 Todo: turn this into a script in `admin-tools`
 
