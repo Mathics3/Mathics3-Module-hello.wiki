@@ -70,9 +70,12 @@ Todo: turn this into a script in `admin-tools`
     In[1]:= LoadModule["pymathics.hello"]
     Out[1]= "pymathics.hello"
 
-    In[2]:= Hello["World"]
+    In[2]:= Hello[]
+    Out[2]= "Hellow, World!"
+    In[3]:= Hello["everyone"]
+    Out[2]= "Hello, Everyone!"
 
-    $ pip uninstall mathics3_hello
+    $ pip uninstall mathics3_module_hello
     $ popd
 ```
 
@@ -91,11 +94,22 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 
 Todo: turn this into a script in `admin-tools`
 
-        $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
-        $ pushd /tmp/gittest
-        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git$__version__#egg=mathics3_module_hello
-        $ pip uninstall mathics3_hello
-        $ popd
+```
+    $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest
+    $ pushd /tmp/gittest
+    $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git$__version__#egg=mathics3_module_hello
+    $ mathics
+    In[1]:= LoadModule["pymathics.hello"]
+    Out[1]= "pymathics.hello"
+
+    In[2]:= Hello[]
+    Out[2]= "Hellow, World!"
+    In[3]:= Hello["everyone"]
+    Out[2]= "Hello, Everyone!"
+
+    $ pip uninstall mathics3_module_hello
+    $ popd
+```
 
 # Get on PyPI
 
