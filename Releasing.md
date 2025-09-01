@@ -6,7 +6,7 @@
 - [Update ChangeLog:](#update-changelog)
 - [Update `NEWS.md` from `ChangeLog`.](#update-newsmd-from-changelog)
 - [Check package from GitHub.](#check-package-from-github)
-- [Make packages, check, and tag](#make-packages-check-and-tag)
+- [Make packages, check, and tag.](#make-packages-check-and-tag)
 - [Release on GitHub](#release-on-github)
 - [Get on PyPI](#get-on-pypi)
 - [Push and Pull tags:](#push-and-pull-tags)
@@ -61,20 +61,22 @@ Update `NEWS.md` from `ChangeLog`. Then:
 
 Todo: turn this into a script in `admin-tools`
 
-        $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-        $ pyenv local 3.12.6  # or some other non-current version
-        $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git#egg=mathics3_hello
-        $ pip show mathics3_hello
-	$ mathics
-	In[1]:= LoadModule["pymathics.hello"]
-	Out[1]= "pymathics.hello"
+```
+    $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
+    $ pyenv local 3.12.6  # or some other non-current version
+    $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git#egg=mathics3_hello
+    $ pip show mathics3_hello
+    $ mathics
+    In[1]:= LoadModule["pymathics.hello"]
+    Out[1]= "pymathics.hello"
 
-	In[2]:= Hello["World"]
+    In[2]:= Hello["World"]
 
-        $ pip uninstall mathics3_hello
-        $ popd
+    $ pip uninstall mathics3_hello
+    $ popd
+```
 
-# Make packages, check, and tag
+# Make packages, check, and tag.
 
     $ make dist
     $ twine check dist/mathics3_hello-$__version__*
