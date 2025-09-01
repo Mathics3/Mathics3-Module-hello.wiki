@@ -65,7 +65,7 @@ Todo: turn this into a script in `admin-tools`
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
     $ pyenv local 3.12.6  # or some other non-current version
     $ pip install -e git+https://github.com/Mathics3/Mathics3-Module-hello.git#egg=mathics3_module_hello
-    $ pip show mathics3_hello
+    $ pip show mathics3_module_hello
     $ mathics
     In[1]:= LoadModule["pymathics.hello"]
     Out[1]= "pymathics.hello"
