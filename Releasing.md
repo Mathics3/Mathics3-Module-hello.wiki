@@ -52,7 +52,7 @@ If the diff looks like it captures the corrections:
 
 Update `NEWS.md` from `ChangeLog`. Then:
 
-    $ emacs CHANGES.rst
+    $ emacs NEWS.md
     $ git commit --amend .
     $ git push   # get CI testing going early
 
