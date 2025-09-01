@@ -83,7 +83,7 @@ Goto https://github.com/Mathics3/Mathics3-Module-hello/releases/new
 
 Set version, copy in `CHANGES.rst` item, upload binaries.
 
-Now check the *tagged* release. (Checking the untagged release was previously done).
+Now check the *tagged* release. (Checking the untagged release was previously done.)
 
 Todo: turn this into a script in `admin-tools`
 
